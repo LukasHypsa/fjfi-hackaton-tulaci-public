@@ -1,0 +1,42 @@
+#!/bin/bash
+# MetaCentrum PBS job for scripts/search_best_rir_strategy.py (CPU only: SimpleITK).
+# Submit from the cluster with, e.g.:
+#   qsub -v PROJECT=$PWD,RUN_NAME=smoke,PHASE1=20,PHASE2=10 -l walltime=02:00:00 \
+#       scripts/run_strategy_search.pbs
+# PROJECT must be an absolute /storage/... path: compute nodes have a different $HOME.
+# Expects the code, asg-3/task3data, a .venv and (optionally) gt_cache/ in $PROJECT.
+#PBS -N rir_strategy_search
+#PBS -l select=1:ncpus=32:mem=64gb:scratch_local=40gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+
+set -euo pipefail
+PROJECT="${PROJECT:?pass -v PROJECT=/storage/.../rir to qsub}"
+RUN_NAME="${RUN_NAME:-run}"
+PHASE1="${PHASE1:-100}"
+PHASE2="${PHASE2:-60}"
+WORKERS="${WORKERS:-8}"
+RESULTS="$PROJECT/results/$RUN_NAME"
+
+source /etc/profile.d/modules.sh 2>/dev/null || true
+module add python/3.11.11-gcc-10.2.1-555dlyc
+
+# Work on the node's local disk: SQLite locking is unreliable on network storage.
+cd "$SCRATCHDIR"
+cp -r "$PROJECT/pipeline" "$PROJECT/scripts" "$PROJECT/pyproject.toml" .
+mkdir -p asg-3 cache && cp -r "$PROJECT/asg-3/task3data" asg-3/
+if [ -d "$PROJECT/gt_cache" ]; then cp -r "$PROJECT/gt_cache"/. cache/; fi
+OUT="$SCRATCHDIR/outputs/strategy_search"
+mkdir -p "$OUT" "$RESULTS"
+if [ -f "$RESULTS/study.db" ]; then cp "$RESULTS/study.db" "$OUT/"; fi
+
+save_results() {
+    cp -r "$OUT"/. "$RESULTS"/
+    clean_scratch || true
+}
+trap save_results EXIT
+
+"$PROJECT/.venv/bin/python" -m scripts.search_best_rir_strategy \
+    --phase1-trials "$PHASE1" --phase2-trials "$PHASE2" \
+    --workers "$WORKERS" --threads "${PBS_NCPUS:-32}" \
+    --cache-dir "$SCRATCHDIR/cache" --output-dir "$OUT" --resume

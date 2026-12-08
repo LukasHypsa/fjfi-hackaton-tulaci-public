@@ -1,0 +1,67 @@
+Parameter,Option,Selected,Trials,Passed gate,Best GT error (mm),Median GT error (mm),Above rigid limit (mm),Worst case (mm),Rigid offset error (mm),RMSE (HU),MAE (HU),SSIM,Known shift (mm),Time 5 patients (s),Time per GT case (s),Best trial
+Registration strategy (stage combination),Hybrid: center + contour + intensity,yes,36,20,2.169,2.1792,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Registration strategy (stage combination),Hybrid: contour + intensity,,29,23,2.1723,2.1789,0.1355,3.0199,0.3523,131.1797,57.2174,0.8591,0.0988,19.9353,2.9974,P1 #92
+Registration strategy (stage combination),Hybrid: center + intensity,,10,8,2.1724,2.1937,0.1356,3.0199,0.3527,131.1601,57.2191,0.8591,0.0991,14.3274,2.2586,P1 #94
+Registration strategy (stage combination),Hybrid: two- stage intensity (coarse to fine),,4,4,2.176,2.1779,0.1392,3.0342,0.3143,129.5739,53.1948,0.8736,0.1127,11.1239,2.0017,P1 #97
+Registration strategy (stage combination),Intensity: Normalized cross- correlation,,1,1,2.1897,2.1897,0.153,3.062,0.3604,131.1942,57.926,0.8577,0.0379,5.6179,0.8862,P1 #6
+Registration strategy (stage combination),Intensity: Mean squares,,1,1,2.1913,2.1913,0.1545,3.085,0.3544,130.1736,57.0285,0.8607,0.024,4.9882,0.7515,P1 #7
+Registration strategy (stage combination),Intensity: Local neighborhood correlation (ANTs),,1,1,2.207,2.207,0.1702,3.1282,0.2224,132.5181,46.7534,0.8819,0.392,38.2081,7.1364,P1 #9
+Registration strategy (stage combination),Intensity: Mattes mutual information,,1,1,2.2173,2.2173,0.1805,3.1981,0.2871,130.067,49.2872,0.8774,0.2514,5.3844,0.7989,P1 #5
+Registration strategy (stage combination),Hybrid: center + contour,,13,3,2.4723,2.4812,0.4355,9.3194,0.762,133.4336,56.3502,0.8542,0.2189,8.0327,1.4174,P1 #49
+Registration strategy (stage combination),Contour: body outline,,2,1,2.4766,2.4766,0.4398,9.4318,0.7675,133.6169,56.5152,0.8538,0.2187,6.6391,1.164,P1 #61
+Registration strategy (stage combination),Unregistered (no alignment),,2,0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,
+Registration strategy (stage combination),Center of image: geometric center,,1,0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,
+Registration strategy (stage combination),Center of image: center of mass,,3,0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,
+Registration strategy (stage combination),Intensity: Joint- histogram mutual information,,1,0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,
+Registration strategy (stage combination),Contour: bone surface,,2,0,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,
+Stage 1: initial alignment,Bone center of mass,yes,26,16,2.169,2.1785,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 1: initial alignment,None,,44,32,2.1723,2.1806,0.1355,3.0199,0.3523,131.1797,57.2174,0.8591,0.0988,19.9353,2.9974,P1 #92
+Stage 1: initial alignment,Body center of mass,,18,8,2.1764,2.2083,0.1396,3.0793,0.2956,129.9631,52.9131,0.872,0.0868,78.4406,15.469,P1 #44
+Stage 1: initial alignment,Geometric center,,8,4,2.1786,2.1925,0.1418,3.1296,0.3294,128.7116,54.428,0.8703,0.0727,27.9324,4.2911,P1 #59
+Stage 1: initial alignment,Lung+body center of mass,,11,3,2.179,2.4942,0.1422,3.0384,0.35,129.4703,54.5137,0.8657,0.0572,21.7932,3.5395,P1 #58
+Stage 2: contour alignment,Bone surface (distance map),yes,55,35,2.169,2.1786,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 2: contour alignment,None,,25,16,2.1724,2.1884,0.1356,3.0199,0.3527,131.1601,57.2191,0.8591,0.0991,14.3274,2.2586,P1 #94
+Stage 2: contour alignment,Body outline (smoothed mask),,14,11,2.1759,2.2077,0.1391,3.0295,0.3301,130.7302,54.79,0.8671,0.043,22.053,3.7219,P1 #81
+Stage 2: contour alignment,Body outline (distance map),,13,1,4.0685,4.0685,2.0317,32.2563,2.3414,142.1309,62.2893,0.8432,0.2174,35.9788,4.9641,P1 #106
+Stage 3: similarity metric,Mattes mutual information,yes,54,43,2.169,2.1783,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 3: similarity metric,Local correlation (ANTs),,10,2,2.1764,2.1917,0.1396,3.0793,0.2956,129.9631,52.9131,0.872,0.0868,78.4406,15.469,P1 #44
+Stage 3: similarity metric,Normalized cross-correlation,,9,7,2.1821,2.2035,0.1453,3.0791,0.3191,129.1713,56.5852,0.8644,0.1055,32.8006,6.133,P1 #82
+Stage 3: similarity metric,Joint-histogram mutual information,,7,3,2.1847,2.2002,0.148,3.1246,0.3253,246.2833,165.557,0.7161,0.0708,20.9241,3.4942,P1 #24
+Stage 3: similarity metric,Mean squares,,4,4,2.1857,2.1958,0.1489,3.0216,0.3722,131.3619,58.6643,0.8561,0.133,16.2386,2.5197,P1 #26
+Stage 3: optimization algorithm,L-BFGS-B,yes,6,5,2.169,2.1791,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 3: optimization algorithm,Line-search conjugate gradient,,41,31,2.1717,2.1783,0.1349,3.0188,0.2916,128.9003,53.6381,0.8716,0.119,17.3224,2.697,P1 #34
+Stage 3: optimization algorithm,Fixed-step gradient descent,,11,9,2.1723,2.1761,0.1355,3.0199,0.3523,131.1797,57.2174,0.8591,0.0988,19.9353,2.9974,P1 #92
+Stage 3: optimization algorithm,Line-search gradient descent,,19,11,2.1764,2.2014,0.1396,3.0793,0.2956,129.9631,52.9131,0.872,0.0868,78.4406,15.469,P1 #44
+Stage 3: optimization algorithm,(1+1) evolutionary,,4,1,2.1889,2.1889,0.1521,3.0549,0.3395,130.1329,54.4632,0.8702,0.1057,50.0864,8.247,P1 #30
+Stage 3: optimization algorithm,Powell,,3,2,2.194,3.3048,0.1572,3.0809,0.2309,128.5744,50.564,0.879,0.0451,55.831,8.9534,P1 #83
+Stage 3: multi-resolution pyramid & blur,2-scale (no blur),yes,29,20,2.169,2.1783,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 3: multi-resolution pyramid & blur,2-scale (1.5 mm blur),,35,28,2.1723,2.1806,0.1355,3.0199,0.3523,131.1797,57.2174,0.8591,0.0988,19.9353,2.9974,P1 #92
+Stage 3: multi-resolution pyramid & blur,2-scale (2 mm blur),,2,2,2.1786,2.1822,0.1419,3.0283,0.2951,128.6807,52.3137,0.875,0.0932,13.8804,2.326,P1 #96
+Stage 3: multi-resolution pyramid & blur,3-scale (2 mm blur),,2,1,2.1791,2.1791,0.1423,3.0552,0.3363,129.1704,54.5212,0.8703,0.0882,27.8801,5.1904,P1 #66
+Stage 3: multi-resolution pyramid & blur,1-scale (no blur),,7,4,2.1795,2.1914,0.1427,3.029,0.2726,128.9461,52.8946,0.8725,0.0466,15.2159,2.5066,P1 #28
+Stage 3: multi-resolution pyramid & blur,2-scale (1 mm blur),,4,1,2.1871,2.1871,0.1503,3.0317,0.4057,133.7085,61.481,0.8474,0.1162,11.8041,1.4655,P1 #104
+Stage 3: multi-resolution pyramid & blur,3-scale (3 mm blur),,5,3,2.1889,2.2077,0.1521,3.0549,0.3395,130.1329,54.4632,0.8702,0.1057,50.0864,8.247,P1 #30
+Stage 3: intensity mask (which voxels count),> -500 HU,yes,55,41,2.169,2.178,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 3: intensity mask (which voxels count),> -950 HU,,17,11,2.179,2.2014,0.1422,3.0384,0.35,129.4703,54.5137,0.8657,0.0572,21.7932,3.5395,P1 #58
+Stage 3: intensity mask (which voxels count),Whole ROI (no mask),,5,3,2.1885,2.2078,0.1517,3.0394,0.363,129.3072,54.1988,0.8696,0.0342,36.3864,5.9513,P1 #93
+Stage 3: intensity mask (which voxels count),> 200 HU,,7,4,2.2003,3.136,0.1635,3.2074,0.2845,135.2595,57.7397,0.8594,0.0796,9.7666,1.5076,P1 #56
+Stage 3: voxel sampling strategy,Random subset,yes,31,22,2.169,2.1877,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 3: voxel sampling strategy,All voxels,,42,26,2.1723,2.1783,0.1355,3.0199,0.3523,131.1797,57.2174,0.8591,0.0988,19.9353,2.9974,P1 #92
+Stage 3: voxel sampling strategy,Regular grid subset,,11,11,2.1734,2.1789,0.1367,3.0363,0.3472,130.276,54.804,0.8687,0.1015,20.614,6.3661,P1 #102
+Stage 3: mutual-information histogram bins,16,,3,3,2.1786,2.2014,0.1418,3.1296,0.3294,128.7116,54.428,0.8703,0.0727,27.9324,4.2911,P1 #59
+Stage 3: mutual-information histogram bins,20,,3,1,2.1791,2.1791,0.1423,3.0634,0.3203,128.824,53.1569,0.8735,0.122,13.0803,1.9034,P1 #100
+Stage 3: mutual-information histogram bins,24,,6,4,2.1766,2.2001,0.1399,3.0351,0.3155,129.6223,53.6496,0.8722,0.1248,12.292,1.9849,P1 #99
+Stage 3: mutual-information histogram bins,32,,29,25,2.1723,2.1763,0.1355,3.0199,0.3523,131.1797,57.2174,0.8591,0.0988,19.9353,2.9974,P1 #92
+Stage 3: mutual-information histogram bins,48,,7,5,2.1717,2.1782,0.1349,3.0188,0.2916,128.9003,53.6381,0.8716,0.119,17.3224,2.697,P1 #34
+Stage 3: mutual-information histogram bins,64,yes,6,5,2.169,2.1783,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 3: HU preprocessing,Raw HU,yes,81,56,2.169,2.1791,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 3: HU preprocessing,Clipped (-1000..1500),,2,2,2.1857,2.1885,0.1489,3.0216,0.3722,131.3619,58.6643,0.8561,0.133,16.2386,2.5197,P1 #26
+Stage 3: HU preprocessing,Clipped (soft tissue),,1,1,2.2003,2.2003,0.1635,3.2074,0.2845,135.2595,57.7397,0.8594,0.0796,9.7666,1.5076,P1 #56
+Stage 3: interpolation during registration,Linear,yes,57,38,2.169,2.1793,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 3: interpolation during registration,B-spline,,27,21,2.1738,2.1793,0.137,3.049,0.3238,128.5863,53.1344,0.8733,0.1118,24.3006,3.6051,P1 #79
+Stage 3: rotation/translation scaling,Jacobian estimate,yes,14,11,2.169,2.1786,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 3: rotation/translation scaling,Physical-shift estimate,,70,48,2.1723,2.183,0.1355,3.0199,0.3523,131.1797,57.2174,0.8591,0.0988,19.9353,2.9974,P1 #92
+Stage 4: final full-resolution polish,Cross-correlation polish,yes,49,39,2.169,2.1783,0.1322,3.0562,0.3176,128.8577,54.2429,0.8711,0.0812,23.083,3.9045,P1 #52
+Stage 4: final full-resolution polish,Mean-squares polish (clipped HU),,13,10,2.1738,2.1806,0.137,3.049,0.3238,128.5863,53.1344,0.8733,0.1118,24.3006,3.6051,P1 #79
+Stage 4: final full-resolution polish,None,,16,9,2.1897,2.2078,0.153,3.062,0.3604,131.1942,57.926,0.8577,0.0379,5.6179,0.8862,P1 #6
+Stage 4: final full-resolution polish,Dense Mattes MI polish,,6,1,2.2002,2.2002,0.1634,3.1119,0.3456,132.3537,52.0748,0.8668,0.2208,19.4514,3.0448,P1 #29

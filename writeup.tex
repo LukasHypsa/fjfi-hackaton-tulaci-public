@@ -1,0 +1,71 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{url}
+
+\setlength{\oddsidemargin}{-6.4mm}
+\setlength{\evensidemargin}{-6.4mm}
+\setlength{\textwidth}{172mm}
+\setlength{\topmargin}{-8.4mm}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textheight}{258mm}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+\title{\vspace{-1.2cm}\textbf{HackFJFI, Team Tuláci}\\[0.25em]
+\large Write-up explaining the methodology, design choices and result interpretation}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\vspace{-2.5em}
+
+\section{Clinical accuracy}
+As with every clinical and medical software, we were giving the biggest weight to the correctness and accuracy of the methods in our project.
+We would much rather wait a few more seconds than accidentally give an incorrect verdict before treating a patient and in the worst case causing their death.
+Thus when choosing the methodology, accuracy and correctness were the main weight with speed being the second optimized metric.
+
+\section{Pre-implementation Data Analysis}
+Before doing any of the actual methods, we sat down and analyzed the data we were given. We quickly found out that for sCT images, most of the data is already cropped, thus we already knew which parts of the body we should give our attention to. Thus we can crop the areas in the pCT that are not in the sCT at all in the first place. On top of that, inside the valid sCT area, the app automatically finds where the actual changes are ($|\text{sCT} - \text{pCT}| > 50\text{ HU}$) and crops both volumes even tighter around that region (with a small safety margin), keeping only about $1.2\%$--$14.5\%$ of the full CT volume.
+
+\section{Choosing the correct tools}
+We looked at SimpleITK and ITK-Elastix. We wanted a library that is native to this problem, and preferably one that has good docs/support and is also the fastest. After doing some research online we agreed that we like SimpleITK more, the docs looked better to us and the internet said that it should also be faster, thus we listened.
+
+\section{Rigid Image Registration}
+After analyzing Rigid Image Registration methods, we came to a conclusion that we need some quantitative way to determine which of the proposed methods in the assignment's README is going to be the best. Going on pure intuition in these fields never works, thus we agreed to do a big search for the most accurate method we can find. As both AI/ML students we saw this is basically just an optimization problem, thus with the help of an LLM we created a test script that together with Optuna (hyperparameter tuning library for Python) found the best method and its parameters out of around 40 tested methods and method hybrids. The methods were tested on synthetic data on which we knew the deformation of perfectly, thus we were able to actually evaluate how correct the methods are. The best result was a hybrid of all the 3 proposed methods: Intensity-based, Center-of-image-based and Contour-based.
+
+The first step was to do an initialization at the center of mass of bones from both 3D models ($\text{HU} > 200$). After that, step 2 aligns bone surfaces with their contours, and at the end it uses intensity-based mapping firstly with Mutual Information and then at the final few steps it runs a full-resolution cross-correlation polish.
+After finding the best RIR hybrid we then also tried all the possible optimization methods that the library had to offer; we eventually ended up at Gradient Descent and Conjugate Gradient with Line Search providing the best results and Optuna helped us find the best hyperparameters for the hybrid to speed up the algorithm without sacrificing any accuracy. To further speed up the registration, the app uses parallel threading for file loading and whole pipeline running with multiple patients, native SimpleITK methods which mostly use the fastest vector operations there are, random voxel sampling inside the registration masks instead of evaluating every single voxel, zero-copy NumPy views to avoid unnecessary memory copies, and most importantly a coarse-to-fine pyramid that solves the coarse alignment at the start with half resolution and only refines at full resolution to cut unwanted and unneeded costs (also using \texttt{float32} instead of \texttt{float64} to cut RAM usage while basically having almost identical accuracy).
+
+As for the optimization script, its output is documented in \texttt{docs} under \texttt{registration\_parameters.md}.
+
+All of this would be nice, but we also need to prove that our claims are true, thus we searched for metrics that quantify how correct an alignment is. We found the official Report of the AAPM Radiation Therapy Committee~\cite{brock2017tg132} which stated 3 metrics that can quantify this and why the other simpler metrics fail. They are called Target Registration Error, Mean Distance to Agreement and Dice Similarity Coefficient. Due to the first being very complicated to compute on real patients without ground truth, and the other 2 being fast to compute using efficient vector operations in NumPy and SciPy, we chose to do the latter 2 for the quality assumption. All of these metrics were used in the optimization script to determine the best method and are also shown in the application since mean absolute error and other similar metrics can show good results even when the actual rigid image registration did poorly. Thus by combining these 2 views on the problem, we can then quantify the results with a much higher weight and accuracy since if the RIR was good, then the similarity scores are more likely to show the correct values.
+
+As for image similarity/difference calculation we are using the simpler mean absolute error statistics, bias, std, RMSE, p95 (basically all the basic accuracy metrics from statistics), but also PSNR and SSIM to get a bigger picture overview of how similar they actually are.
+
+It is also important to note where these statistics are actually calculated from. Computing them over the whole volume would include a lot of empty background air, which would artificially make the errors look much smaller than they really are. Because of this, we apply air filtering and a body mask on the HU values inside the cropped ROI, specifically taking the union of voxels where either pCT or sCT has $\text{HU} > -500$. That way empty background air is excluded while still keeping the tissue boundaries where shifted anatomy overlaps with air, so the metrics are computed only on the relevant parts of the patient. For the per-tissue breakdown (lung, soft tissue, and bone), a slightly wider mask of $\text{HU} > -950$ is used so that lung tissue is not filtered out. Finally, for PSNR and 3D SSIM, the HU values are clipped to the standard clinical CT intensity range of $[-1000, +3000]\text{ HU}$ (a $4000\text{ HU}$ dynamic range) so that the values stay consistent and comparable across patients.
+
+\section{Result Interpretation}
+As for interpreting the results visually, they seem correct to us. There are 2 patients with bad statistics (Patient 1 being the worst with MAE $74.6\text{ HU}$ / SSIM $0.806$, and Patient 5 with MAE $62.5\text{ HU}$ / SSIM $0.898$), 2 with moderate/fine ones (Patients 2 and 3) and 1 with pretty good ones, with Patient 4 being clearly the best (MAE $28.9\text{ HU}$, SSIM $0.932$, PSNR $32.7\text{ dB}$, MDA $0.17\text{ mm}$, DSC $0.952$). Across the patients, the largest errors show up in bone ($\ge +150\text{ HU}$, mean MAE $88.4\text{ HU}$) and lung ($< -100\text{ HU}$, mean MAE $69.5\text{ HU}$), mostly around sharp bone and air boundaries, while soft tissue matches much better (mean MAE $33.1\text{ HU}$). Judging by the visualization the app provides, the 2 ones that are bad are very clearly off on the heatmap, same goes for the pretty good one that is also clearly matching quite well. It becomes harder to interpret between some of the moderate/fine ones because even when they can visually seem like fine or possibly worse, the numbers can say slightly different stuff. Mostly it comes down to the data which measures differences in millimeters, thus the naked eye on a laptop screen visualization can sometimes barely see it. Thus the evaluation of both the RIR quality metrics and also the image similarity metrics comes in handy again to more easily analyze how correct or incorrect the synthetic data is.
+
+\section{Limitations}
+As for any medical software, this one also has its limitations. Firstly, by only doing rigid transformations we are never going to finely match the real data, but that is a deliberate choice to actually quantify how bad the synthetic data is. Same goes for the overall synthetic data generation process: the idea is awesome and if proven to work it could save a lot of work and costs, but as any medical procedure it needs a lot of clinical testing and thus can take a lot of time before actually ever being used. This app tries to make that gap smaller and hopefully it delivers what it needs to, since medical work is one of the most important ones in our society.
+
+For full technical and implementation details on the pipeline, viewer, and registration search, please see the documentation in \texttt{docs/}.
+
+\begin{thebibliography}{1}
+\bibitem{brock2017tg132}
+K.~K. Brock, S.~Mutic, T.~R. McNutt, H.~Li, and M.~L. Kessler,
+``Use of image registration and fusion algorithms and techniques in radiotherapy: Report of the AAPM Radiation Therapy Committee Task Group No.~132,''
+\textit{Medical Physics}, vol.~44, no.~7, pp.~e43--e76, 2017.
+doi:\,\texttt{10.1002/mp.12256}.
+\end{thebibliography}
+
+\end{document}

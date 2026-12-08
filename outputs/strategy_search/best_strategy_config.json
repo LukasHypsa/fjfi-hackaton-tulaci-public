@@ -1,0 +1,40 @@
+{
+  "source": "Optuna study phase2_winner_polish, trial #1 (re-run of the Phase 1 #34 architecture)",
+  "config": {
+    "center_mode": "bone_moments",
+    "contour_mode": "contour_bone_distance",
+    "intensity_mode": "intensity",
+    "fine_refine_mode": "fine_correlation",
+    "metric": "mattes_mi",
+    "histogram_bins": 48,
+    "joint_pdf_smoothing_var": 1.5,
+    "ncc_radius": 2,
+    "hu_preprocess": "raw",
+    "optimizer": "conjugate_gradient_line_search",
+    "learning_rate": 1.2533850270823483,
+    "max_step_mm": 0.17361186575705606,
+    "line_search_iters": 3,
+    "max_iterations": 10,
+    "min_step": 0.001,
+    "relaxation_factor": 0.5,
+    "gradient_tolerance": 1e-05,
+    "step_length": 0.5,
+    "initial_radius": 1.0,
+    "growth_factor": 1.05,
+    "shrink_factor": 0.95,
+    "shrink_factors": [
+      2,
+      1
+    ],
+    "smoothing_sigmas": [
+      0.0,
+      0.0
+    ],
+    "mask_threshold_hu": -500.0,
+    "use_moving_mask": true,
+    "sampling_strategy": "RANDOM",
+    "target_samples": 80000,
+    "reg_interpolator": "linear",
+    "scales_mode": "jacobian"
+  }
+}

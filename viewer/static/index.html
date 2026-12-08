@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>sCT Validation</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="shell" id="app-shell">
+    <aside class="sidebar" id="left-sidebar" aria-label="Navigation">
+      <div class="sidebar-brand">
+        <div>
+          <div class="brand-title">sCT Validation</div>
+          <div class="brand-sub" id="brand-version">Planning vs. Synthetic CT</div>
+        </div>
+        <button
+          type="button"
+          class="btn btn-icon sidebar-toggle"
+          data-toggle-left-sidebar
+          title="Hide sidebar"
+          aria-label="Hide sidebar"
+          aria-pressed="true"
+        ></button>
+      </div>
+
+      <nav class="nav-list" aria-label="Workspace views">
+        <button type="button" class="nav-item" id="nav-data" data-nav="data">
+          <span class="nav-icon" id="icon-nav-data"></span>
+          <span>Select Data</span>
+        </button>
+        <button type="button" class="nav-item" id="nav-results" data-nav="results">
+          <span class="nav-icon" id="icon-nav-results"></span>
+          <span>Results &amp; Charts</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">Cases</div>
+      <div class="case-list" id="sidebar-cases" role="list"></div>
+
+      <div class="sidebar-footer">
+        <div class="footer-status" id="sidebar-status">Ready</div>
+        <div class="footer-actions">
+          <div class="footer-export-group">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sidebar-csv" disabled>
+              CSV
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sidebar-pdf" disabled>
+              PDF
+            </button>
+          </div>
+          <button type="button" class="btn btn-text btn-sm" id="btn-quit" title="Stop local server and close app">
+            Quit
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="main-area" tabindex="-1"></main>
+  </div>
+
+  <script src="/static/vendor/niivue.umd.js"></script>
+  <script type="module" src="/static/js/main.js"></script>
+</body>
+</html>
